@@ -4,11 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Juan | Cyber Portfolio</title>
+
+<title>Jasmin | Military Portfolio</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap');
 
+/* GENERAL */
 * {
     margin: 0;
     padding: 0;
@@ -16,42 +17,16 @@
     scroll-behavior: smooth;
 }
 
-:root {
-    --neon: #00ff99;
-    --cyan: #00eaff;
-    --dark: #050b12;
-    --card: #0b1722;
-    --text: #d8e7ee;
-}
-
 body {
-    font-family: 'Roboto', sans-serif;
-    background: var(--dark);
-    color: var(--text);
+    font-family: Arial, sans-serif;
+    background: #1c291e;
+    color: #e5e8dc;
     line-height: 1.7;
-    overflow-x: hidden;
-}
-
-/* CYBER BACKGROUND */
-
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background-image:
-    linear-gradient(#00ff9910 1px, transparent 1px),
-    linear-gradient(90deg, #00ff9910 1px, transparent 1px);
-    background-size: 40px 40px;
-    pointer-events: none;
-    z-index: -1;
 }
 
 /* HEADER */
-
 header {
-    background: #050b12ee;
-    border-bottom: 1px solid var(--neon);
-    box-shadow: 0 0 15px #00ff9930;
+    background: #101a12;
     padding: 20px 8%;
     display: flex;
     justify-content: space-between;
@@ -59,237 +34,316 @@ header {
     position: sticky;
     top: 0;
     z-index: 100;
+    border-bottom: 2px solid #b59b45;
 }
 
 header h2 {
-    font-family: 'Orbitron', sans-serif;
-    color: var(--neon);
-    text-shadow: 0 0 10px var(--neon);
+    font-size: 25px;
+    color: #d5bd68;
+    letter-spacing: 3px;
+}
+
+header h2 span {
+    color: white;
 }
 
 nav a {
-    color: white;
+    color: #e5e8dc;
     text-decoration: none;
-    margin-left: 20px;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 12px;
-    transition: .3s;
+    margin-left: 25px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: 0.3s;
 }
 
 nav a:hover {
-    color: var(--neon);
-    text-shadow: 0 0 12px var(--neon);
+    color: #d5bd68;
+}
+
+/* MILITARY STATUS */
+.status-bar {
+    background: #263728;
+    padding: 10px 8%;
+    display: flex;
+    justify-content: space-between;
+    color: #d5bd68;
+    font-size: 11px;
+    letter-spacing: 1px;
 }
 
 /* HERO */
-
 .hero {
     min-height: 85vh;
     padding: 80px 8%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 40px;
+    gap: 50px;
+
+    background:
+    linear-gradient(rgba(12,25,15,.91),
+    rgba(12,25,15,.91)),
+    url("military-bg.jpg");
+
+    background-size: cover;
+    background-position: center;
 }
 
-.hero-text h1 {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 45px;
-    color: white;
-    text-shadow: 0 0 15px var(--cyan);
+.hero-content {
+    max-width: 600px;
 }
 
-.hero-text h3 {
-    color: var(--neon);
-    margin: 15px 0;
-    font-family: 'Orbitron', sans-serif;
-}
-
-.hero-text p {
-    max-width: 550px;
-    margin-bottom: 25px;
-    color: #a9c4d1;
-}
-
-.hero-text .status {
-    color: var(--neon);
+.hero .tag {
+    color: #d5bd68;
     font-size: 13px;
-    margin-bottom: 15px;
+    font-weight: bold;
+    letter-spacing: 4px;
 }
 
-/* PROFILE IMAGE */
+.hero h1 {
+    font-size: 48px;
+    color: white;
+    margin: 15px 0;
+}
 
-.profile-img {
-    width: 270px;
-    height: 270px;
+.hero h1 span {
+    color: #d5bd68;
+}
+
+.hero h3 {
+    color: #c4cbaa;
+    font-size: 17px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: #d2d9ce;
+    margin-bottom: 30px;
+}
+
+/* PROFILE PHOTO */
+.profile-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    flex-shrink: 0;
+}
+
+.profile-container img {
+    width: 280px;
+    height: 320px;
     object-fit: cover;
-    border-radius: 50%;
-    border: 3px solid var(--neon);
-    box-shadow:
-        0 0 15px var(--neon),
-        0 0 40px #00ff9970;
-    animation: glow 2s infinite alternate;
+    border: 4px solid #b59b45;
+    border-radius: 8px;
+    box-shadow: 0 0 25px #000;
 }
 
-@keyframes glow {
-    from {
-        box-shadow: 0 0 10px var(--neon);
-    }
-    to {
-        box-shadow: 0 0 35px var(--cyan);
-    }
+/* UPLOAD BUTTON */
+.upload-btn {
+    display: inline-block;
+    background: #b59b45;
+    color: #101a12;
+    padding: 10px 18px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.upload-btn:hover {
+    background: #e0cb79;
+    transform: translateY(-3px);
+}
+
+#photoUpload {
+    display: none;
+}
+
+.remove-photo-btn {
+    background: transparent;
+    color: #e5e8dc;
+    border: 1px solid #b59b45;
+    padding: 7px 14px;
+    cursor: pointer;
+    font-size: 11px;
+    display: none;
+}
+
+.remove-photo-btn:hover {
+    background: #b59b45;
+    color: #101a12;
 }
 
 /* BUTTON */
-
 .btn {
     display: inline-block;
-    padding: 12px 28px;
-    border: 1px solid var(--neon);
-    color: var(--neon);
+    background: #b59b45;
+    color: #101a12;
+    padding: 12px 25px;
     text-decoration: none;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 12px;
-    transition: .3s;
-    background: transparent;
+    border-radius: 3px;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.3s;
 }
 
 .btn:hover {
-    background: var(--neon);
-    color: black;
-    box-shadow: 0 0 20px var(--neon);
+    background: #e0cb79;
+    transform: translateY(-3px);
+}
+
+/* MILITARY BADGES */
+.badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.badges span {
+    background: #354a35;
+    color: #d5bd68;
+    padding: 7px 14px;
+    border: 1px solid #69764f;
+    font-size: 11px;
+    font-weight: bold;
 }
 
 /* SECTIONS */
-
 section {
-    padding: 70px 8%;
-}
-
-.content {
-    max-width: 1000px;
-    margin: auto;
+    padding: 75px 8%;
 }
 
 .section-title {
+    font-size: 29px;
+    color: #d5bd68;
     text-align: center;
-    font-family: 'Orbitron', sans-serif;
-    color: var(--neon);
-    font-size: 28px;
     margin-bottom: 40px;
-    text-shadow: 0 0 10px #00ff9970;
+    letter-spacing: 2px;
 }
 
-#about p {
+.section-title::after {
+    content: "";
+    display: block;
+    width: 75px;
+    height: 3px;
+    background: #b59b45;
+    margin: 12px auto;
+}
+
+/* ABOUT */
+.about {
+    background: #263728;
     text-align: center;
-    color: #b7cbd5;
+}
+
+.about p {
+    max-width: 800px;
+    margin: auto;
+    color: #d1d8cb;
 }
 
 /* SKILLS */
-
 .skills-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
+    max-width: 750px;
+    margin: auto;
 }
 
-.skill-card {
-    background: var(--card);
-    border: 1px solid #00ff9940;
-    padding: 25px;
-    text-align: center;
-    transition: .3s;
-    border-radius: 8px;
+.skill {
+    margin-bottom: 25px;
 }
 
-.skill-card:hover {
-    transform: translateY(-8px);
-    border-color: var(--neon);
-    box-shadow: 0 0 20px #00ff9940;
-}
-
-.skill-card h3 {
-    color: var(--cyan);
-    font-family: 'Orbitron', sans-serif;
-    font-size: 15px;
-    margin-bottom: 12px;
-}
-
-.skill-card p {
-    color: #a9c4d1;
+.skill p {
     font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #e5e8dc;
+}
+
+.progress {
+    height: 10px;
+    background: #394a39;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(
+        90deg, #71814c, #d5bd68
+    );
+    border-radius: 20px;
+    transition: width 1.5s ease;
 }
 
 /* GOALS */
-
 .goals {
-    background: #07121b;
+    background: #263728;
 }
 
-.goals ul {
-    max-width: 700px;
-    margin: auto;
-    list-style: none;
+.goal-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
 }
 
-.goals li {
-    padding: 12px;
-    margin: 10px 0;
-    background: var(--card);
-    border-left: 3px solid var(--neon);
+.goal-card {
+    background: #18251b;
+    padding: 30px;
+    border: 1px solid #53634a;
+    border-top: 4px solid #b59b45;
+    transition: 0.3s;
 }
 
-.goals li::before {
-    content: "> ";
-    color: var(--neon);
+.goal-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px #00000030;
+}
+
+.goal-card h3 {
+    color: #d5bd68;
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+.goal-card p {
+    color: #d1d8cb;
+    font-size: 14px;
 }
 
 /* CONTACT */
-
 .contact {
     text-align: center;
+    background: #1c291e;
 }
 
-.contact a {
-    display: inline-block;
+.contact p {
+    color: #d1d8cb;
     margin: 10px;
-    padding: 12px 25px;
-    border: 1px solid var(--cyan);
-    color: var(--cyan);
-    text-decoration: none;
-    transition: .3s;
-}
-
-.contact a:hover {
-    background: var(--cyan);
-    color: black;
-    box-shadow: 0 0 20px var(--cyan);
 }
 
 /* FOOTER */
-
 footer {
-    background: #02070c;
-    border-top: 1px solid var(--neon);
+    background: #101a12;
+    color: #d5bd68;
     text-align: center;
-    padding: 25px;
-    color: #7c9aa8;
+    padding: 22px;
+    font-size: 13px;
+    border-top: 2px solid #b59b45;
+}
+
+.clock {
+    color: #cbd5a5;
+    margin-top: 8px;
     font-size: 13px;
 }
 
-/* BLINKING CURSOR */
-
-.cursor {
-    color: var(--neon);
-    animation: blink .7s infinite;
-}
-
-@keyframes blink {
-    50% { opacity: 0; }
-}
-
-/* MOBILE */
-
+/* RESPONSIVE */
 @media(max-width: 768px) {
 
     header {
@@ -306,28 +360,48 @@ footer {
         margin: 5px;
     }
 
+    .status-bar {
+        flex-direction: column;
+        text-align: center;
+        gap: 5px;
+    }
+
     .hero {
         flex-direction: column-reverse;
         text-align: center;
+        padding: 60px 7%;
     }
 
-    .hero-text h1 {
-        font-size: 30px;
+    .hero h1 {
+        font-size: 35px;
     }
 
-    .profile-img {
-        width: 190px;
-        height: 190px;
+    .profile-container img {
+        width: 220px;
+        height: 250px;
+    }
+
+    .badges {
+        justify-content: center;
+    }
+
+    .goal-container {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 55px 7%;
     }
 }
+
 </style>
 </head>
 
 <body>
 
-<!-- NAVIGATION -->
+<!-- HEADER -->
 <header>
-    <h2>JUAN.DEV</h2>
+    <h2>JASMIN<span>.</span></h2>
 
     <nav>
         <a href="#home">HOME</a>
@@ -338,93 +412,134 @@ footer {
     </nav>
 </header>
 
-<!-- HOME -->
-<div class="hero" id="home">
-
-    <div class="hero-text">
-
-        <p class="status">● SYSTEM ONLINE | PORTFOLIO ACTIVE</p>
-
-        <h1>Hello, I'm Juan</h1>
-
-        <h3>
-            <span id="typing"></span><span class="cursor">|</span>
-        </h3>
-
-        <p>
-            A dedicated and responsible Administrative Officer
-            committed to providing quality administrative support,
-            maintaining organized records, and ensuring efficient
-            office operations.
-        </p>
-
-        <a href="#about" class="btn">EXPLORE PROFILE</a>
-
-    </div>
-
-    <img src="monkey.jpg" alt="My Profile Picture"
-         class="profile-img">
-
+<!-- MILITARY STATUS -->
+<div class="status-bar">
+    <span>● SYSTEM ONLINE</span>
+    <span>PERSONAL PORTFOLIO</span>
+    <span>LOCAL TIME: <span id="militaryClock"></span></span>
 </div>
 
-<!-- ABOUT -->
-<section id="about">
+<!-- HOME -->
+<section class="hero" id="home">
 
-    <div class="content">
+    <div class="hero-content">
 
-        <h2 class="section-title">[ ABOUT ME ]</h2>
+        <div class="tag">
+            PERSONAL MILITARY PORTFOLIO
+        </div>
+
+        <h1>
+            Hello, I'm <span>Jasmin.</span>
+        </h1>
+
+        <h3>ADMINISTRATIVE OFFICER</h3>
 
         <p>
-            I am an Administrative Officer who values
-            professionalism, organization, teamwork,
-            and continuous learning. I aim to contribute
-            to an organization through effective communication,
-            proper documentation, and responsible office management.
+            I am a dedicated professional committed to
+            providing efficient administrative support,
+            maintaining organized records, and delivering
+            quality office services through discipline,
+            integrity, and professionalism.
         </p>
 
+        <a href="#about" class="btn">
+            VIEW MY PROFILE
+        </a>
+
+        <div class="badges">
+            <span>DISCIPLINE</span>
+            <span>INTEGRITY</span>
+            <span>LOYALTY</span>
+            <span>EXCELLENCE</span>
+        </div>
+
     </div>
+
+    <!-- PROFILE PHOTO UPLOAD -->
+    <div class="profile-container">
+
+        <img id="profilePhoto"
+             src="stitch.jpg"
+             alt="Jasmin Profile Picture">
+
+        <label for="photoUpload" class="upload-btn">
+            📷 UPLOAD PROFILE PHOTO
+        </label>
+
+        <input
+            type="file"
+            id="photoUpload"
+            accept="image/*"
+        >
+
+        <button
+            type="button"
+            id="removePhoto"
+            class="remove-photo-btn">
+            REMOVE UPLOADED PHOTO
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+
+    <h2 class="section-title">MISSION PROFILE</h2>
+
+    <p>
+        I am an aspiring professional with an interest in
+        administrative management, office operations,
+        documentation, and computer technology. I value
+        professionalism, teamwork, organization, and
+        continuous learning. My goal is to contribute
+        positively to an organization through dedication
+        and excellent work performance.
+    </p>
 
 </section>
 
 <!-- SKILLS -->
 <section id="skills">
 
-    <div class="content">
+    <h2 class="section-title">MY SKILLS & EXPERTISE</h2>
 
-        <h2 class="section-title">[ MY SKILLS ]</h2>
+    <div class="skills-container">
 
-        <div class="skills-container">
-
-            <div class="skill-card">
-                <h3>01 // COMMUNICATION</h3>
-                <p>Effective written and verbal communication.</p>
+        <div class="skill">
+            <p>Microsoft Word - 90%</p>
+            <div class="progress">
+                <div class="progress-bar" data-width="90%"></div>
             </div>
+        </div>
 
-            <div class="skill-card">
-                <h3>02 // MICROSOFT OFFICE</h3>
-                <p>Knowledge of Word, Excel, and PowerPoint.</p>
+        <div class="skill">
+            <p>Microsoft Excel - 80%</p>
+            <div class="progress">
+                <div class="progress-bar" data-width="80%"></div>
             </div>
+        </div>
 
-            <div class="skill-card">
-                <h3>03 // TIME MANAGEMENT</h3>
-                <p>Organizing tasks and meeting deadlines.</p>
+        <div class="skill">
+            <p>Data Entry and Documentation - 85%</p>
+            <div class="progress">
+                <div class="progress-bar" data-width="85%"></div>
             </div>
+        </div>
 
-            <div class="skill-card">
-                <h3>04 // RECORD MANAGEMENT</h3>
-                <p>Organizing and maintaining office documents.</p>
+        <div class="skill">
+            <p>Communication Skills - 90%</p>
+            <div class="progress">
+                <div class="progress-bar" data-width="90%"></div>
             </div>
+        </div>
 
-            <div class="skill-card">
-                <h3>05 // TEAMWORK</h3>
-                <p>Working effectively with colleagues.</p>
+        <div class="skill">
+            <p>Time Management - 85%</p>
+            <div class="progress">
+                <div class="progress-bar" data-width="85%"></div>
             </div>
-
-            <div class="skill-card">
-                <h3>06 // PROBLEM SOLVING</h3>
-                <p>Finding practical solutions to challenges.</p>
-            </div>
-
         </div>
 
     </div>
@@ -434,17 +549,30 @@ footer {
 <!-- GOALS -->
 <section class="goals" id="goals">
 
-    <div class="content">
+    <h2 class="section-title">CAREER OBJECTIVES</h2>
 
-        <h2 class="section-title">[ CAREER GOALS ]</h2>
+    <div class="goal-container">
 
-        <ul>
-            <li>Develop my administrative and professional skills.</li>
-            <li>Improve my knowledge of office technology.</li>
-            <li>Become an efficient and reliable employee.</li>
-            <li>Contribute to organizational success.</li>
-            <li>Continue learning and growing professionally.</li>
-        </ul>
+        <div class="goal-card">
+            <h3>SHORT-TERM GOALS</h3>
+
+            <p>
+                Improve my administrative skills, enhance
+                my computer knowledge, and develop better
+                communication and organizational abilities.
+            </p>
+        </div>
+
+        <div class="goal-card">
+            <h3>LONG-TERM GOALS</h3>
+
+            <p>
+                Become an experienced administrative
+                professional, take on leadership
+                responsibilities, and contribute to the
+                success of a reputable organization.
+            </p>
+        </div>
 
     </div>
 
@@ -453,106 +581,154 @@ footer {
 <!-- CONTACT -->
 <section class="contact" id="contact">
 
-    <div class="content">
+    <h2 class="section-title">CONTACT INFORMATION</h2>
 
-        <h2 class="section-title">[ ESTABLISH CONNECTION ]</h2>
+    <p>Email: juanjacquie6@email.com</p>
+    <p>Position: Administrative Officer</p>
+    <p>Location: Philippines</p>
 
-        <p>Connect with me through my social media accounts.</p>
+    <br>
 
-        <br>
-
-        <a href="https://www.facebook.com/" target="_blank">
-            FACEBOOK
-        </a>
-
-        <a href="https://www.youtube.com/" target="_blank">
-            YOUTUBE
-        </a>
-
-    </div>
+    <a href="mailto:juanjacquie6@email.com" class="btn">
+        SEND MESSAGE
+    </a>
 
 </section>
 
 <!-- FOOTER -->
 <footer>
 
-    <p>© 2026 JUAN.DEV | CYBER PORTFOLIO</p>
-    <p>ALL RIGHTS RESERVED // SYSTEM SECURE</p>
+    <p>
+        &copy; <span id="year"></span>
+        JASMIN. ALL RIGHTS RESERVED.
+    </p>
+
+    <p>
+        DISCIPLINE • INTEGRITY • SERVICE
+    </p>
+
+    <div class="clock" id="clock"></div>
 
 </footer>
 
 <!-- JAVASCRIPT -->
 <script>
 
-// Typing animation
-const words = [
-    "ADMINISTRATIVE OFFICER",
-    "OFFICE PROFESSIONAL",
-    "FUTURE LEADER"
-];
+// AUTOMATIC YEAR
+document.getElementById("year").textContent =
+    new Date().getFullYear();
 
-let wordIndex = 0;
-let charIndex = 0;
-let deleting = false;
+// DIGITAL CLOCK
+function updateClock() {
 
-function typeEffect() {
+    const now = new Date();
 
-    const typing = document.getElementById("typing");
-    const currentWord = words[wordIndex];
+    const time = now.toLocaleTimeString("en-GB");
 
-    if (!deleting) {
-        typing.textContent =
-            currentWord.substring(0, charIndex + 1);
+    document.getElementById("clock").textContent =
+        "SYSTEM TIME: " + time;
 
-        charIndex++;
-
-        if (charIndex === currentWord.length) {
-            deleting = true;
-            setTimeout(typeEffect, 1200);
-            return;
-        }
-
-    } else {
-
-        typing.textContent =
-            currentWord.substring(0, charIndex - 1);
-
-        charIndex--;
-
-        if (charIndex === 0) {
-            deleting = false;
-            wordIndex = (wordIndex + 1) % words.length;
-        }
-    }
-
-    setTimeout(typeEffect, deleting ? 50 : 100);
+    document.getElementById("militaryClock").textContent =
+        time;
 }
 
-typeEffect();
+updateClock();
+setInterval(updateClock, 1000);
 
-// Welcome message
-window.addEventListener("load", function() {
-    console.log("%c WELCOME TO JUAN.DEV ",
-        "background: black; color: #00ff99; font-size: 20px;");
-    console.log("System Online...");
+
+// PROFILE PHOTO UPLOAD AND SAVE
+const photoUpload = document.getElementById("photoUpload");
+const profilePhoto = document.getElementById("profilePhoto");
+const removePhoto = document.getElementById("removePhoto");
+
+const savedPhoto = localStorage.getItem("jasminProfilePhoto");
+
+// LOAD SAVED PHOTO
+if (savedPhoto) {
+    profilePhoto.src = savedPhoto;
+    removePhoto.style.display = "inline-block";
+}
+
+// UPLOAD PHOTO
+photoUpload.addEventListener("change", function(event) {
+
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please select a valid image file.");
+        photoUpload.value = "";
+        return;
+    }
+
+    // Limit image size to 2 MB
+    if (file.size > 2 * 1024 * 1024) {
+        alert("Image is too large. Please select a photo below 2 MB.");
+        photoUpload.value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+
+        const imageData = e.target.result;
+
+        try {
+            localStorage.setItem("jasminProfilePhoto", imageData);
+
+            profilePhoto.src = imageData;
+            removePhoto.style.display = "inline-block";
+
+            alert("Profile photo uploaded successfully!");
+
+        } catch (error) {
+            alert("Unable to save photo. Please choose a smaller image.");
+        }
+    };
+
+    reader.readAsDataURL(file);
 });
 
-// Navigation active effect
-const navLinks = document.querySelectorAll("nav a");
+// REMOVE UPLOADED PHOTO
+removePhoto.addEventListener("click", function() {
 
-navLinks.forEach(link => {
-    link.addEventListener("click", function() {
+    localStorage.removeItem("jasminProfilePhoto");
 
-        navLinks.forEach(item => {
-            item.style.color = "white";
-        });
+    profilePhoto.src = "stitch.jpg";
+    photoUpload.value = "";
 
-        this.style.color = "#00ff99";
+    removePhoto.style.display = "none";
+
+    alert("Uploaded photo has been removed.");
+});
+
+
+// ANIMATED SKILL BARS
+const skillBars = document.querySelectorAll(".progress-bar");
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            const bar = entry.target;
+
+            bar.style.width = bar.dataset.width;
+
+            observer.unobserve(bar);
+        }
     });
+
+}, { threshold: 0.5 });
+
+skillBars.forEach(bar => {
+    observer.observe(bar);
 });
 
 </script>
 
 </body>
 </html>
-
