@@ -1,13 +1,558 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juan | Cyber Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --neon: #00ff99;
+    --cyan: #00eaff;
+    --dark: #050b12;
+    --card: #0b1722;
+    --text: #d8e7ee;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+/* CYBER BACKGROUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+    linear-gradient(#00ff9910 1px, transparent 1px),
+    linear-gradient(90deg, #00ff9910 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* HEADER */
+
+header {
+    background: #050b12ee;
+    border-bottom: 1px solid var(--neon);
+    box-shadow: 0 0 15px #00ff9930;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header h2 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--neon);
+    text-shadow: 0 0 10px var(--neon);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--neon);
+    text-shadow: 0 0 12px var(--neon);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 85vh;
+    padding: 80px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-text h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 45px;
+    color: white;
+    text-shadow: 0 0 15px var(--cyan);
+}
+
+.hero-text h3 {
+    color: var(--neon);
+    margin: 15px 0;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.hero-text p {
+    max-width: 550px;
+    margin-bottom: 25px;
+    color: #a9c4d1;
+}
+
+.hero-text .status {
+    color: var(--neon);
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+/* PROFILE IMAGE */
+
+.profile-img {
+    width: 270px;
+    height: 270px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--neon);
+    box-shadow:
+        0 0 15px var(--neon),
+        0 0 40px #00ff9970;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        box-shadow: 0 0 10px var(--neon);
+    }
+    to {
+        box-shadow: 0 0 35px var(--cyan);
+    }
+}
+
+/* BUTTON */
+
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border: 1px solid var(--neon);
+    color: var(--neon);
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    transition: .3s;
+    background: transparent;
+}
+
+.btn:hover {
+    background: var(--neon);
+    color: black;
+    box-shadow: 0 0 20px var(--neon);
+}
+
+/* SECTIONS */
+
+section {
+    padding: 70px 8%;
+}
+
+.content {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.section-title {
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+    color: var(--neon);
+    font-size: 28px;
+    margin-bottom: 40px;
+    text-shadow: 0 0 10px #00ff9970;
+}
+
+#about p {
+    text-align: center;
+    color: #b7cbd5;
+}
+
+/* SKILLS */
+
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.skill-card {
+    background: var(--card);
+    border: 1px solid #00ff9940;
+    padding: 25px;
+    text-align: center;
+    transition: .3s;
+    border-radius: 8px;
+}
+
+.skill-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--neon);
+    box-shadow: 0 0 20px #00ff9940;
+}
+
+.skill-card h3 {
+    color: var(--cyan);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.skill-card p {
+    color: #a9c4d1;
+    font-size: 14px;
+}
+
+/* GOALS */
+
+.goals {
+    background: #07121b;
+}
+
+.goals ul {
+    max-width: 700px;
+    margin: auto;
+    list-style: none;
+}
+
+.goals li {
+    padding: 12px;
+    margin: 10px 0;
+    background: var(--card);
+    border-left: 3px solid var(--neon);
+}
+
+.goals li::before {
+    content: "> ";
+    color: var(--neon);
+}
+
+/* CONTACT */
+
+.contact {
+    text-align: center;
+}
+
+.contact a {
+    display: inline-block;
+    margin: 10px;
+    padding: 12px 25px;
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+    text-decoration: none;
+    transition: .3s;
+}
+
+.contact a:hover {
+    background: var(--cyan);
+    color: black;
+    box-shadow: 0 0 20px var(--cyan);
+}
+
+/* FOOTER */
+
+footer {
+    background: #02070c;
+    border-top: 1px solid var(--neon);
+    text-align: center;
+    padding: 25px;
+    color: #7c9aa8;
+    font-size: 13px;
+}
+
+/* BLINKING CURSOR */
+
+.cursor {
+    color: var(--neon);
+    animation: blink .7s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* MOBILE */
+
+@media(max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+
+    .hero-text h1 {
+        font-size: 30px;
+    }
+
+    .profile-img {
+        width: 190px;
+        height: 190px;
+    }
+}
+</style>
 </head>
+
 <body>
 
-    <h1>This is my first web page publish test</h1>
-    
+<!-- NAVIGATION -->
+<header>
+    <h2>JUAN.DEV</h2>
+
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#about">ABOUT</a>
+        <a href="#skills">SKILLS</a>
+        <a href="#goals">GOALS</a>
+        <a href="#contact">CONTACT</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+<div class="hero" id="home">
+
+    <div class="hero-text">
+
+        <p class="status">● SYSTEM ONLINE | PORTFOLIO ACTIVE</p>
+
+        <h1>Hello, I'm Juan</h1>
+
+        <h3>
+            <span id="typing"></span><span class="cursor">|</span>
+        </h3>
+
+        <p>
+            A dedicated and responsible Administrative Officer
+            committed to providing quality administrative support,
+            maintaining organized records, and ensuring efficient
+            office operations.
+        </p>
+
+        <a href="#about" class="btn">EXPLORE PROFILE</a>
+
+    </div>
+
+    <img src="monkey.jpg" alt="My Profile Picture"
+         class="profile-img">
+
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+
+    <div class="content">
+
+        <h2 class="section-title">[ ABOUT ME ]</h2>
+
+        <p>
+            I am an Administrative Officer who values
+            professionalism, organization, teamwork,
+            and continuous learning. I aim to contribute
+            to an organization through effective communication,
+            proper documentation, and responsible office management.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+
+    <div class="content">
+
+        <h2 class="section-title">[ MY SKILLS ]</h2>
+
+        <div class="skills-container">
+
+            <div class="skill-card">
+                <h3>01 // COMMUNICATION</h3>
+                <p>Effective written and verbal communication.</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>02 // MICROSOFT OFFICE</h3>
+                <p>Knowledge of Word, Excel, and PowerPoint.</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>03 // TIME MANAGEMENT</h3>
+                <p>Organizing tasks and meeting deadlines.</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>04 // RECORD MANAGEMENT</h3>
+                <p>Organizing and maintaining office documents.</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>05 // TEAMWORK</h3>
+                <p>Working effectively with colleagues.</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>06 // PROBLEM SOLVING</h3>
+                <p>Finding practical solutions to challenges.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- GOALS -->
+<section class="goals" id="goals">
+
+    <div class="content">
+
+        <h2 class="section-title">[ CAREER GOALS ]</h2>
+
+        <ul>
+            <li>Develop my administrative and professional skills.</li>
+            <li>Improve my knowledge of office technology.</li>
+            <li>Become an efficient and reliable employee.</li>
+            <li>Contribute to organizational success.</li>
+            <li>Continue learning and growing professionally.</li>
+        </ul>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+
+    <div class="content">
+
+        <h2 class="section-title">[ ESTABLISH CONNECTION ]</h2>
+
+        <p>Connect with me through my social media accounts.</p>
+
+        <br>
+
+        <a href="https://www.facebook.com/" target="_blank">
+            FACEBOOK
+        </a>
+
+        <a href="https://www.youtube.com/" target="_blank">
+            YOUTUBE
+        </a>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <p>© 2026 JUAN.DEV | CYBER PORTFOLIO</p>
+    <p>ALL RIGHTS RESERVED // SYSTEM SECURE</p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+
+// Typing animation
+const words = [
+    "ADMINISTRATIVE OFFICER",
+    "OFFICE PROFESSIONAL",
+    "FUTURE LEADER"
+];
+
+let wordIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeEffect() {
+
+    const typing = document.getElementById("typing");
+    const currentWord = words[wordIndex];
+
+    if (!deleting) {
+        typing.textContent =
+            currentWord.substring(0, charIndex + 1);
+
+        charIndex++;
+
+        if (charIndex === currentWord.length) {
+            deleting = true;
+            setTimeout(typeEffect, 1200);
+            return;
+        }
+
+    } else {
+
+        typing.textContent =
+            currentWord.substring(0, charIndex - 1);
+
+        charIndex--;
+
+        if (charIndex === 0) {
+            deleting = false;
+            wordIndex = (wordIndex + 1) % words.length;
+        }
+    }
+
+    setTimeout(typeEffect, deleting ? 50 : 100);
+}
+
+typeEffect();
+
+// Welcome message
+window.addEventListener("load", function() {
+    console.log("%c WELCOME TO JUAN.DEV ",
+        "background: black; color: #00ff99; font-size: 20px;");
+    console.log("System Online...");
+});
+
+// Navigation active effect
+const navLinks = document.querySelectorAll("nav a");
+
+navLinks.forEach(link => {
+    link.addEventListener("click", function() {
+
+        navLinks.forEach(item => {
+            item.style.color = "white";
+        });
+
+        this.style.color = "#00ff99";
+    });
+});
+
+</script>
+
 </body>
 </html>
+
